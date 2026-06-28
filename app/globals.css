@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #07070a; color: #e7e7ea; }
+* { box-sizing: border-box; }
+
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+  border: 1px solid #1c1c22;
+  border-radius: 1rem;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(124,92,255,0.08), transparent 40%);
+  opacity: 0; transition: opacity .25s ease;
+  pointer-events: none;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #2e2e36;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(124,92,255,0.15);
+}
+.card:hover::before { opacity: 1; }
+
+.icon-tile {
+  width: 2.75rem; height: 2.75rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid #25252c;
+}
+
+.section-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #71717a;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.65rem; letter-spacing: 0.04em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  color: #a1a1aa;
+  border: 1px solid #25252c;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
